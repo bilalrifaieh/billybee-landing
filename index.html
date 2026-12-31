@@ -168,7 +168,9 @@ footer a{color:var(--amber);text-decoration:none}
 <h2 class="sec-title">اطلب الآن</h2>
 <p class="sec-sub">عبّي النموذج ومنتواصل معك لتأكيد الطلب — أو اطلب مباشرة عبر واتساب</p>
 <div class="order-card">
-<form id="orderForm" novalidate>
+<form id="orderForm" action="https://sendm8.com/f/bilal.rifaieh@hotmail.com" method="POST" novalidate>
+<input type="hidden" name="_subject" value="طلب جديد — Billy Bee">
+<input type="hidden" name="_next" value="https://billybee.onrender.com/?sent=1#order">
 <div class="field" id="f-name">
 <label for="oName">الاسم الكامل <span class="req">*</span></label>
 <input id="oName" name="الاسم الكامل" type="text" autocomplete="name" placeholder="مثال: أحمد خليل">
@@ -204,7 +206,7 @@ footer a{color:var(--amber);text-decoration:none}
 <label for="oNotes">ملاحظات</label>
 <textarea id="oNotes" name="ملاحظات" rows="3" placeholder="أي تفاصيل إضافية عن طلبك…"></textarea>
 </div>
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
 <div class="form-actions">
 <button type="submit" class="btn amber" id="submitBtn">إرسال الطلب</button>
 <button type="button" class="btn wa" id="waBtn">💬 إرسال عبر واتساب</button>
@@ -255,44 +257,18 @@ document.querySelectorAll('[data-product]').forEach(function(a){
     document.getElementById('oProduct').value=a.getAttribute('data-product');
   });
 });
-function orderData(){
-  return {
-    'الاسم الكامل':val('oName'),
-    'رقم الهاتف':val('oPhone'),
-    'المنتج':val('oProduct'),
-    'الكمية':val('oQty'),
-    'العنوان / المنطقة':val('oAddress')||'—',
-    'ملاحظات':val('oNotes')||'—',
-    '_subject':'طلب جديد — Billy Bee',
-    '_template':'table',
-    '_captcha':'false'
-  };
+if(window.location.search.indexOf('sent=1')!==-1){
+  msg.className='form-msg ok';
+  msg.textContent='✅ وصلنا طلبك، شكراً! منتواصل معك قريباً لتأكيد الطلب والتوصيل.';
 }
 form.addEventListener('submit',function(e){
-  e.preventDefault();
-  msg.className='form-msg';msg.textContent='';
   if(!validate()){
+    e.preventDefault();
     msg.className='form-msg bad';
     msg.textContent='فضلاً أكمل الحقول المطلوبة المحددة بالأحمر.';
     return;
   }
   submitBtn.disabled=true;submitBtn.textContent='جارٍ الإرسال…';
-  fetch('https://formsubmit.co/ajax/bilal.rifaieh@hotmail.com',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify(orderData())
-  }).then(function(r){return r.json();}).then(function(d){
-    if(d&&(d.success===true||d.success==='true')){
-      msg.className='form-msg ok';
-      msg.textContent='✅ وصلنا طلبك، شكراً! منتواصل معك قريباً لتأكيد الطلب والتوصيل.';
-      form.reset();
-    }else{throw new Error('send failed');}
-  }).catch(function(){
-    msg.className='form-msg bad';
-    msg.innerHTML='صار خطأ بالإرسال. جرّب مرة تانية، أو ابعت طلبك مباشرة عبر <a href="https://wa.me/9613132212" target="_blank" rel="noopener">واتساب</a>.';
-  }).finally(function(){
-    submitBtn.disabled=false;submitBtn.textContent='إرسال الطلب';
-  });
 });
 document.getElementById('waBtn').addEventListener('click',function(){
   var lines=['مرحباً Billy Bee، بدي أطلب:'];
