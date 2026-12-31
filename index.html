@@ -58,13 +58,33 @@ footer a{color:var(--amber);text-decoration:none}
 .phone{font-size:26px;font-weight:700;direction:ltr;display:inline-block}
 .ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .float-wa{position:fixed;bottom:18px;left:18px;background:#25D366;color:#fff;text-decoration:none;font-weight:700;padding:13px 22px;border-radius:999px;box-shadow:0 10px 24px rgba(0,0,0,.25);z-index:20}
-@media(max-width:720px){.product{grid-template-columns:1fr}.product img{height:320px}.hero-imgs img{height:220px}}
+.order{background:#fffdf7;border-top:1px solid #e8dec6}
+.order-card{max-width:720px;margin:auto;background:#fff;border:1px solid #e8dec6;border-radius:22px;padding:32px 28px;box-shadow:0 14px 34px rgba(46,61,43,.10)}
+.field{margin-bottom:18px;text-align:right}
+.field label{display:block;font-weight:700;color:var(--olive);margin-bottom:6px}
+.field .req{color:#b3261e}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:17px;padding:13px 14px;border:2px solid #ddd2b8;border-radius:12px;background:#fffdf7;color:var(--charcoal)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--amber)}
+.field input[dir=ltr]{text-align:left}
+.field .err{display:none;color:#b3261e;font-size:14px;margin-top:4px}
+.field.invalid input,.field.invalid select{border-color:#b3261e}
+.field.invalid .err{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.form-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+.form-actions .btn{border:none;cursor:pointer;font-family:inherit;font-size:18px;flex:1;min-width:200px;text-align:center}
+.btn.wa{background:#25D366;color:#fff}
+.btn.wa:hover{background:#1eb85a}
+.btn[disabled]{opacity:.6;cursor:wait}
+.form-msg{display:none;border-radius:12px;padding:14px 16px;margin-top:18px;font-weight:700;text-align:center}
+.form-msg.ok{display:block;background:#e6f4ea;color:#14532d;border:1px solid #a3d9b1}
+.form-msg.bad{display:block;background:#fdecea;color:#7a1a14;border:1px solid #f1b0aa}
+@media(max-width:720px){.product{grid-template-columns:1fr}.product img{height:320px}.hero-imgs img{height:220px}.form-row{grid-template-columns:1fr}.order-card{padding:24px 18px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <img src="assets/logo.png" alt="Billy Bee بيلي بي">
-<a class="btn amber" href="https://wa.me/9613132212" target="_blank" rel="noopener">اطلب عبر واتساب</a>
+<a class="btn amber" href="#order">اطلب الآن</a>
 </div></header>
 
 <div class="hero wrap">
@@ -73,6 +93,7 @@ footer a{color:var(--amber);text-decoration:none}
 <h1>عسل طبيعي من أعالي جبال لبنان</h1>
 <p>وزيت زيتون بكر ممتاز، أصلي وطبيعي <span class="ltr">100%</span> — من أرض لبنان إلى بيتك.</p>
 <div class="cta">
+<a class="btn amber" href="#order" style="font-size:19px">اطلب الآن</a>
 <a class="btn" href="https://wa.me/9613132212?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D9%85%D9%86%20Billy%20Bee" target="_blank" rel="noopener">اطلب عبر واتساب</a>
 <a class="btn ghost" href="tel:+9613132212">اتصل: <span class="ltr">+961 3 132 212</span></a>
 </div>
@@ -97,7 +118,7 @@ footer a{color:var(--amber);text-decoration:none}
 <li>من أعالي جبال لبنان</li>
 <li>طعم أصلي بلا إضافات</li>
 </ul>
-<a class="btn" href="https://wa.me/9613132212?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B9%D8%B3%D9%84%20%D8%B7%D8%A8%D9%8A%D8%B9%D9%8A" target="_blank" rel="noopener">اطلب العسل</a>
+<a class="btn" href="#order" data-product="عسل طبيعي">اطلب العسل</a>
 </div>
 </div>
 
@@ -111,7 +132,7 @@ footer a{color:var(--amber);text-decoration:none}
 <li>طبيعي <span class="ltr">100%</span> بلا خلط</li>
 <li>من زيتون لبنان الأصيل</li>
 </ul>
-<a class="btn" href="https://wa.me/9613132212?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D8%8C%20%D8%A8%D8%AF%D9%8A%20%D8%A3%D8%B7%D9%84%D8%A8%20%D8%B2%D9%8A%D8%AA%20%D8%B2%D9%8A%D8%AA%D9%88%D9%86" target="_blank" rel="noopener">اطلب زيت الزيتون</a>
+<a class="btn" href="#order" data-product="زيت زيتون بكر ممتاز">اطلب زيت الزيتون</a>
 </div>
 <img src="assets/olive.jpg" alt="زيت زيتون بكر ممتاز Billy Bee">
 </div>
@@ -133,12 +154,63 @@ footer a{color:var(--amber);text-decoration:none}
 <h2 class="sec-title">كيف تطلب؟</h2>
 <p class="sec-sub">ثلاث خطوات بسيطة</p>
 <div class="steps">
-<div class="step"><div class="n">1</div><h3>تواصل معنا</h3><p>ابعت رسالة واتساب أو اتصل على <span class="ltr">+961 3 132 212</span></p></div>
-<div class="step"><div class="n">2</div><h3>أكّد طلبك</h3><p>اختر العسل أو الزيت أو الاثنين معاً</p></div>
+<div class="step"><div class="n">1</div><h3>عبّي نموذج الطلب</h3><p>أو ابعت واتساب على <span class="ltr">+961 3 132 212</span></p></div>
+<div class="step"><div class="n">2</div><h3>منتواصل معك</h3><p>منأكّد الطلب والكمية والتوصيل</p></div>
 <div class="step"><div class="n">3</div><h3>استلم طلبك</h3><p>منوصّلك طلبك داخل لبنان</p></div>
 </div>
 <div style="text-align:center;margin-top:36px">
-<a class="btn amber" href="https://wa.me/9613132212" target="_blank" rel="noopener" style="font-size:19px;padding:15px 40px">ابدأ الطلب عبر واتساب</a>
+<a class="btn amber" href="#order" style="font-size:19px;padding:15px 40px">ابدأ الطلب الآن</a>
+<a class="btn" href="https://wa.me/9613132212" target="_blank" rel="noopener" style="font-size:19px;padding:15px 40px">أو عبر واتساب</a>
+</div>
+</div></section>
+
+<section class="order" id="order"><div class="wrap">
+<h2 class="sec-title">اطلب الآن</h2>
+<p class="sec-sub">عبّي النموذج ومنتواصل معك لتأكيد الطلب — أو اطلب مباشرة عبر واتساب</p>
+<div class="order-card">
+<form id="orderForm" novalidate>
+<div class="field" id="f-name">
+<label for="oName">الاسم الكامل <span class="req">*</span></label>
+<input id="oName" name="الاسم الكامل" type="text" autocomplete="name" placeholder="مثال: أحمد خليل">
+<div class="err">فضلاً أدخل الاسم الكامل</div>
+</div>
+<div class="field" id="f-phone">
+<label for="oPhone">رقم الهاتف / واتساب <span class="req">*</span></label>
+<input id="oPhone" name="رقم الهاتف" type="tel" dir="ltr" autocomplete="tel" inputmode="tel" placeholder="+961 3 000 000">
+<div class="err">فضلاً أدخل رقم هاتف صحيح</div>
+</div>
+<div class="form-row">
+<div class="field" id="f-product">
+<label for="oProduct">المنتج <span class="req">*</span></label>
+<select id="oProduct" name="المنتج">
+<option value="">اختر المنتج…</option>
+<option value="عسل طبيعي">عسل طبيعي</option>
+<option value="زيت زيتون بكر ممتاز">زيت زيتون بكر ممتاز</option>
+<option value="الاثنين معاً">الاثنين معاً</option>
+</select>
+<div class="err">فضلاً اختر المنتج</div>
+</div>
+<div class="field" id="f-qty">
+<label for="oQty">الكمية <span class="req">*</span></label>
+<input id="oQty" name="الكمية" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="1">
+<div class="err">فضلاً أدخل الكمية (1 على الأقل)</div>
+</div>
+</div>
+<div class="field">
+<label for="oAddress">العنوان / المنطقة في لبنان</label>
+<input id="oAddress" name="العنوان" type="text" autocomplete="street-address" placeholder="المدينة، المنطقة، أقرب نقطة دالة">
+</div>
+<div class="field">
+<label for="oNotes">ملاحظات</label>
+<textarea id="oNotes" name="ملاحظات" rows="3" placeholder="أي تفاصيل إضافية عن طلبك…"></textarea>
+</div>
+<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<div class="form-actions">
+<button type="submit" class="btn amber" id="submitBtn">إرسال الطلب</button>
+<button type="button" class="btn wa" id="waBtn">💬 إرسال عبر واتساب</button>
+</div>
+<div class="form-msg" id="formMsg" role="status" aria-live="polite"></div>
+</form>
 </div>
 </div></section>
 
@@ -149,13 +221,90 @@ footer a{color:var(--amber);text-decoration:none}
 <div style="margin-top:14px">للطلب والتواصل<br><a class="phone" href="tel:+9613132212">+961 3 132 212</a></div>
 <div class="social" dir="ltr">
 <a href="https://instagram.com/billybee.lb" target="_blank" rel="noopener">Instagram @billybee.lb</a>
-<a href="https://facebook.com/billybee.lb" target="_blank" rel="noopener">Facebook</a>
-<a href="https://tiktok.com/@billybee.lb" target="_blank" rel="noopener">TikTok</a>
+<a href="https://www.facebook.com/p/Billy-Bee-61598116478755/" target="_blank" rel="noopener">Facebook</a>
+<a href="https://www.tiktok.com/@billybee.lb" target="_blank" rel="noopener">TikTok</a>
 <a href="https://wa.me/9613132212" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 <div style="opacity:.65;font-size:14px">© <bdi>Billy Bee</bdi> — بيلي بي | من لبنان 🇱🇧</div>
 </footer>
 
-<a class="float-wa" href="https://wa.me/9613132212" target="_blank" rel="noopener">💬 اطلب واتساب</a>
+<a class="float-wa" href="#order">🍯 اطلب الآن</a>
+<script>
+(function(){
+var form=document.getElementById('orderForm');
+var msg=document.getElementById('formMsg');
+var submitBtn=document.getElementById('submitBtn');
+function val(id){return document.getElementById(id).value.trim();}
+function setInvalid(fid,bad){document.getElementById(fid).classList.toggle('invalid',bad);return !bad;}
+function validate(){
+  var ok=true;
+  ok=setInvalid('f-name',val('oName').length<2)&&ok;
+  ok=setInvalid('f-phone',val('oPhone').replace(/[^0-9]/g,'').length<7)&&ok;
+  ok=setInvalid('f-product',!val('oProduct'))&&ok;
+  var q=parseInt(val('oQty'),10);
+  ok=setInvalid('f-qty',!(q>=1))&&ok;
+  return ok;
+}
+['oName','oPhone','oProduct','oQty'].forEach(function(id){
+  document.getElementById(id).addEventListener('input',function(){
+    this.closest('.field').classList.remove('invalid');
+  });
+});
+document.querySelectorAll('[data-product]').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.getElementById('oProduct').value=a.getAttribute('data-product');
+  });
+});
+function orderData(){
+  return {
+    'الاسم الكامل':val('oName'),
+    'رقم الهاتف':val('oPhone'),
+    'المنتج':val('oProduct'),
+    'الكمية':val('oQty'),
+    'العنوان / المنطقة':val('oAddress')||'—',
+    'ملاحظات':val('oNotes')||'—',
+    '_subject':'طلب جديد — Billy Bee',
+    '_template':'table',
+    '_captcha':'false'
+  };
+}
+form.addEventListener('submit',function(e){
+  e.preventDefault();
+  msg.className='form-msg';msg.textContent='';
+  if(!validate()){
+    msg.className='form-msg bad';
+    msg.textContent='فضلاً أكمل الحقول المطلوبة المحددة بالأحمر.';
+    return;
+  }
+  submitBtn.disabled=true;submitBtn.textContent='جارٍ الإرسال…';
+  fetch('https://formsubmit.co/ajax/bilal.rifaieh@hotmail.com',{
+    method:'POST',
+    headers:{'Content-Type':'application/json','Accept':'application/json'},
+    body:JSON.stringify(orderData())
+  }).then(function(r){return r.json();}).then(function(d){
+    if(d&&(d.success===true||d.success==='true')){
+      msg.className='form-msg ok';
+      msg.textContent='✅ وصلنا طلبك، شكراً! منتواصل معك قريباً لتأكيد الطلب والتوصيل.';
+      form.reset();
+    }else{throw new Error('send failed');}
+  }).catch(function(){
+    msg.className='form-msg bad';
+    msg.innerHTML='صار خطأ بالإرسال. جرّب مرة تانية، أو ابعت طلبك مباشرة عبر <a href="https://wa.me/9613132212" target="_blank" rel="noopener">واتساب</a>.';
+  }).finally(function(){
+    submitBtn.disabled=false;submitBtn.textContent='إرسال الطلب';
+  });
+});
+document.getElementById('waBtn').addEventListener('click',function(){
+  var lines=['مرحباً Billy Bee، بدي أطلب:'];
+  if(val('oName'))lines.push('الاسم: '+val('oName'));
+  if(val('oPhone'))lines.push('الهاتف: '+val('oPhone'));
+  if(val('oProduct'))lines.push('المنتج: '+val('oProduct'));
+  if(val('oQty'))lines.push('الكمية: '+val('oQty'));
+  if(val('oAddress'))lines.push('العنوان: '+val('oAddress'));
+  if(val('oNotes'))lines.push('ملاحظات: '+val('oNotes'));
+  window.open('https://wa.me/9613132212?text='+encodeURIComponent(lines.join('\n')),'_blank');
+});
+})();
+</script>
 </body>
 </html>
